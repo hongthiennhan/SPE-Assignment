@@ -9,9 +9,9 @@
 
 Mạng tối giản, chạy trên `CoroutineKernel` (asyncio) như mạng thật:
 
-    SourceLP ──ReqArrival──▶ _Feeder("admission") ──SubReq──▶ trạm
-    trạm ──SubResp──▶ _Collector("network_link")           (ServiceLP)
-    trạm ──SubReq (đã trễ)──▶ _Collector("auth_cluster")    (NetworkLinkLP)
+    SourceLP ──ReqArrival──> _Feeder("admission") ──SubReq──> trạm
+    trạm ──SubResp──> _Collector("network_link")           (ServiceLP)
+    trạm ──SubReq (đã trễ)──> _Collector("auth_cluster")    (NetworkLinkLP)
 
 `_Feeder` và `_Collector` mượn đúng tên LP mà trạm thật gửi tới, nên `ServiceLP` /
 `NetworkLinkLP` chạy **nguyên vẹn**, không sửa dòng nào.

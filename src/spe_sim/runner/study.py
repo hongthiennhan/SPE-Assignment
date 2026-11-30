@@ -133,7 +133,7 @@ def build_system(config: ScenarioConfig, *, kernel: str = "coroutine") -> System
     sinks = build_sinks()
 
     # `end_time` phải lớn hơn T_sim: dispatcher của bkitevsim bỏ event vượt end_time
-    # (report.md §9.4 #2) ⇒ cộng đệm để request cuối chạy xong, thống kê vẫn cắt ở T_sim.
+    # ⇒ cộng đệm để request cuối chạy xong, thống kê vẫn cắt ở T_sim.
     kernel_cls = CoroutineKernel if kernel == "coroutine" else SequentialKernel
     kernel = kernel_cls(end_time=config.t_sim + 1.0)
     kernel.add(

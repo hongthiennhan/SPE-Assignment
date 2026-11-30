@@ -228,9 +228,9 @@ def main() -> int:
 
     print()
     if failures:
-        print(f"{failures} vi phạm. ❌")
+        print(f"{failures} vi phạm.")
         return 1
-    print("Tất cả bất biến đạt. ✅")
+    print("Tất cả bất biến đạt.")
     return 0
 
 

@@ -4,7 +4,7 @@ Ngoài 6 payload liên LP còn có `Emission` (event sắp đặt) và `JobDone`
 của LP dịch vụ) — xem docstring từng class. Tầng này vẫn thuần dữ liệu, không import
 `bkitevsim`.
 
-Tên `EVENT_TYPES` lấy nguyên văn từ `docs/team/Thống nhất DEV.md` §4:
+Tên `EVENT_TYPES` cố định:
     "REQ_ARRIVAL", "SUB_REQ", "SUB_RESP", "TIMEOUT_ALARM"
 
 Module này KHÔNG import `bkitevsim`: payload chỉ là dữ liệu thuần, còn việc bọc
@@ -94,7 +94,7 @@ class SubResp:
 class TimeoutAlarm:
     """SLA timer của Dispatcher: đặt tại t_arrive + T_timeout.
 
-    `deferred` giải quyết K11 (`report.md` §6): khi alarm nổ **đúng** mốc deadline, nó tự
+    `deferred` giải quyết K11: khi alarm nổ **đúng** mốc deadline, nó tự
     phát lại một alarm cùng timestamp (xếp sau mọi response đã có trong queue — LadderQueue
     FIFO theo thứ tự push). Nhờ vậy response về đúng `r = T_timeout` được xử lý trước, khớp
     spec §1.3 "r ≤ T_timeout là completed".
@@ -126,7 +126,7 @@ class JobDone:
     Tới hạn đó LP mới gọi `on_departure()` để nhả kênh và kéo job kế tiếp trong hàng đợi
     FIFO. Không có event này thì kênh không bao giờ được nhả.
 
-    Tên không nằm trong `EVENT_TYPES` (DEV.md §4) vì đây là timer nội bộ của LP;
+    Tên không nằm trong `EVENT_TYPES` vì đây là timer nội bộ của LP;
     lý do tách khỏi `SUB_RESP`: `SUB_RESP` là thông điệp *gửi đi* (đã rời LP),
     còn `JobDone` là mốc thời gian *quay về* LP để cập nhật trạng thái.
     """
@@ -157,7 +157,7 @@ class OutcomeNotice:
 class UvTask:
     """Dispatcher → libuv Worker Pool: tác vụ đồng bộ bị offload (spec §1.1.1, `p_uv`).
 
-    GIẢ ĐỊNH (project.md §9.6): offload thay cho pha ingress CPU trên event loop, nên
+    GIẢ ĐỊNH: offload thay cho pha ingress CPU trên event loop, nên
     trong 12 ms đó loop **không** bị giữ ⇒ đây chính là lợi ích của worker pool.
     """
 
@@ -196,7 +196,7 @@ class Emission:
     `LadderQueue`/`schedule_event`. Driver (khi có `bkitevsim`) chỉ cần đổi mỗi
     `Emission` thành `Event(timestamp=..., source=lp, destination=..., payload=...)`
     và push vào queue. Nhờ vậy toàn bộ tầng LP test được bằng một vòng lặp `heapq`
-    nhỏ, không cần kernel (project.md §12-K4).
+    nhỏ, không cần kernel (K4).
     """
 
     timestamp: float

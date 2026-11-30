@@ -1,6 +1,6 @@
 """Harness kiểm chứng (A2, A3, A6): chạy R seed, CI 95 % Student-t, so với nghiệm giải tích.
 
-Chuyển từ `scenarios/validation_single_queues.py` của repo hàng đợi đơn; công thức giải
+Chuyển từ harness của repo hàng đợi đơn; công thức giải
 tích nay nằm ở `spe_sim.core.analytics`, CI ở `spe_sim.core.stats`.
 
 Tiêu chí đạt (spec §1.5.2): sai số tương đối < 5 % khi ρ ≤ 0.8, < 8 % khi ρ ≥ 0.9.

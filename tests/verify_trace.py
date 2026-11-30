@@ -109,7 +109,7 @@ def main() -> int:
         for line in failures:
             print(f"FAIL: {line}")
         return 1
-    print("Tất cả trace khớp spec trên cả hai engine. ✅")
+    print("Tất cả trace khớp spec trên cả hai engine.")
     return 0
 
 

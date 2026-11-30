@@ -22,11 +22,11 @@ So với giả định cũ (`Event(source=..., destination=...)`), khác biệt 
 định danh bằng **số nguyên** `sender_id`/`receiver_id`, còn `Emission.destination` của ta là
 **tên**. `SequentialKernel` giữ bảng `tên → id` và làm phần phiên dịch đó.
 
-BA QUYẾT ĐỊNH CẤU HÌNH (xem `report.md` §9.4 để biết lý do)
------------------------------------------------------------
+BA QUYẾT ĐỊNH CẤU HÌNH
+----------------------
 1. Hai engine, **cùng một bộ LP**: `CoroutineKernel` (`BkSysCoEventLoop`, asyncio — đúng spec
    §1.1.2, mặc định của runner) và `SequentialKernel` (`SequentialEventDispatcher`, chạy nhanh
-   ~3×, dùng để đối chứng). Cả hai cho kết quả số trùng khớp; xem `report.md` §11.5.
+   ~3×, dùng để đối chứng). Cả hai cho kết quả số trùng khớp.
 2. Ghim `bucket_width = 1.0` và `num_buckets = 2048`. Lý do: `LadderQueue` chọn bucket theo
    `int(t / bucket_width) % num_buckets`, nên nếu `num_buckets * bucket_width` nhỏ hơn thời
    điểm lớn nhất thì **thứ tự event bị sai âm thầm**. Với `T_sim = 200 s` và 2048 bucket × 1 s
@@ -75,7 +75,7 @@ LADDER_NUM_BUCKETS: Final[int] = 2048
 #: Đệm cho điều kiện dừng của dispatcher (quyết định 3).
 END_TIME_PADDING_S: Final[float] = 1.0
 
-#: Tên `event_type` theo `docs/team/Thống nhất DEV.md` §4 — dùng khi payload là 1 trong 4 loại.
+#: Tên `event_type` chuẩn — dùng khi payload là 1 trong 4 loại.
 EVENT_TYPE_BY_PAYLOAD: Final[dict[type, str]] = {
     ReqArrival: "REQ_ARRIVAL",
     SubReq: "SUB_REQ",
@@ -156,7 +156,7 @@ def _bind() -> KernelBindings:
     if missing:
         _error = (
             f"Package {BKITEVSIM_MODULE!r} thiếu thành phần: {missing}. "
-            f"Kỳ vọng theo source trong {vendor_path()} — xem report.md §9.2."
+            f"Kỳ vọng theo source trong {vendor_path()}."
         )
         raise KernelUnavailable(_error)
 
@@ -214,7 +214,7 @@ def make_ladder_queue(
 
 
 def event_type_for(payload: object) -> str:
-    """Tên `event_type` cho payload: 4 loại chuẩn dùng đúng tên DEV.md §4."""
+    """Tên `event_type` cho payload: 4 loại chuẩn dùng đúng tên trong `EVENT_TYPES`."""
     return EVENT_TYPE_BY_PAYLOAD.get(type(payload), type(payload).__name__)
 
 
@@ -359,8 +359,7 @@ class SequentialKernel:
         if num_buckets * bucket_width <= end_time:
             raise ValueError(
                 f"num_buckets × bucket_width = {num_buckets * bucket_width} phải > end_time "
-                f"= {end_time}, nếu không LadderQueue quay vòng bucket và đảo thứ tự event "
-                "(report.md §9.4 #1)."
+                f"= {end_time}, nếu không LadderQueue quay vòng bucket và đảo thứ tự event."
             )
 
         bindings = _bind()
@@ -425,7 +424,7 @@ class CoroutineKernel:
     trùng khớp.
 
     Timeout của `wait_for_event(..., timeout=...)` là bộ hẹn giờ trên **thời gian ảo**
-    (bản vá FIX-3), không phải wall-clock (DEV.md §2). Yêu cầu Python ≥ 3.11.
+    (bản vá FIX-3), không phải wall-clock. Yêu cầu Python ≥ 3.11.
     """
 
     def __init__(

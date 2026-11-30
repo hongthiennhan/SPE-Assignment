@@ -1,6 +1,6 @@
 """Bản **asyncio** của dispatcher (spec §1.1.2) phải cho cùng kết quả với bản đồng bộ.
 
-Finding F1 (`report.md` §11.3): spec mô tả mô phỏng bằng coroutine + `asyncio.gather` /
+Finding F1: spec mô tả mô phỏng bằng coroutine + `asyncio.gather` /
 `asyncio.as_completed`. Các test dưới đây chứng minh `CoroutineKernel` +
 `CoroutineDispatcherLP` không chỉ chạy được mà **trùng khớp tuyệt đối** với
 `SequentialKernel` trên cùng bộ LP: trace, SLA, Time Pinning, DB từ chối và bất biến ΔN.

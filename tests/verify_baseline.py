@@ -155,9 +155,9 @@ def main() -> int:
 
     print()
     if failures:
-        print(f"{failures} vấn đề. ❌")
+        print(f"{failures} vấn đề.")
         return 1
-    print("Đạt toàn bộ ngưỡng spec §2.1 và giá trị đối chứng §3.3. ✅")
+    print("Đạt toàn bộ ngưỡng spec §2.1 và giá trị đối chứng §3.3.")
     return 0
 
 

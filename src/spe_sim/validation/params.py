@@ -2,7 +2,7 @@
 
 Ba bộ:
     generic : tham số chung của harness hàng đợi đơn gốc (1/µ = 10 ms, K nhỏ để P_block
-              đo được). Giữ nguyên để so được với `docs/validation_results.md` cũ.
+              đo được).
     project : đúng tham số dự án theo Bảng 1 / Bảng 4 (K = 64, n_db, Auth, Catalog, ...).
     cpu     : trạm CPU cô lập của 4 runtime (A3) — so với M/M/1/64 và M/M/c/64.
 

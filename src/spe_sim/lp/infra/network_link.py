@@ -11,7 +11,7 @@ Luồng:
     SUB_REQ  (dispatcher → link) → sau 1 ms → service tương ứng nhánh
     SUB_RESP (service → link)    → sau 1 ms → LP_DISPATCHER
 
-GIẢ ĐỊNH (ghi trong project.md §9, chưa được spec chốt): spec chỉ nêu "khứ hồi 2.0 ms"
+GIẢ ĐỊNH (chưa được spec chốt): spec chỉ nêu "khứ hồi 2.0 ms"
 mà không nói phân phối của từng chiều; tôi dùng hai chặng Exp(1.0 ms) độc lập.
 Nếu nhóm chốt "một biến Exp(2.0 ms) cho cả khứ hồi" thì chỉ cần đổi cách sample.
 """

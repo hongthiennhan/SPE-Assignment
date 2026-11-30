@@ -1,7 +1,7 @@
 """Công thức giải tích dùng cho đối chiếu (Validation) và cho hằng số dẫn xuất.
 
-KHOẢNG TRỐNG K9 (project.md §12)
---------------------------------
+KHOẢNG TRỐNG K9
+---------------
 Spec §3.2/§3.3 cho *giá trị* `E[max(R1,R2,R3)] ≈ 38.84 ms` và "Quorum 2/3 → 16.13 ms"
 nhưng KHÔNG cho công thức; `pe4`–`pe7` cũng không có order statistics.
 
@@ -166,7 +166,7 @@ def mean_system_mm1k(lam: float, mu: float, capacity: int) -> dict[str, float]:
 
 
 # --------------------------------------------------------------------------------------
-# 6 hàng đợi đơn (spec §1.4 Bảng 1) — gộp từ harness `validation_single_queues.py`
+# 6 hàng đợi đơn (spec §1.4 Bảng 1)
 # --------------------------------------------------------------------------------------
 # Mọi hàm trả cùng một dạng, đơn vị SI:
 #     L, Lq        : số khách trung bình trong hệ thống / trong hàng đợi

@@ -6,13 +6,13 @@ nhiên. LP bọc ngoài sẽ:
     2. gọi `on_arrival(t, service_s)` / `on_departure(t, service_s)`,
     3. đặt `Event` cho mốc `finish_s` trả về.
 
-Nhờ vậy engine test được độc lập với `bkitevsim` (đang bị chặn — project.md §12-K4)
+Nhờ vậy engine test được độc lập với `bkitevsim` (đang bị chặn — K4)
 và dùng lại được cho 6 mô hình hàng đợi đơn của dev khác (nếu nhóm chốt dùng chung).
 
 Ánh xạ (spec §1.4 Bảng 1):
     M/M/1     : channels=1, capacity=None, loss=False
     M/M/1/K   : channels=1, capacity=K
-    M/M/∞     : channels=∞  → dùng `LossStationCore`? Không: dùng channels lớn hoặc
+    M/M/∞     : channels=∞  → dùng channels lớn hoặc
                 cài riêng `InfiniteServerCore` (không xếp hàng, không từ chối)
     M/M/n/n   : channels=n, loss=True
     M/M/c     : channels=c, capacity=None

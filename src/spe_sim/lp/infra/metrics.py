@@ -6,18 +6,18 @@ Chỉ tính trên **cửa sổ đo** `[t_warmup, T_sim]` (spec §1.5.2, §2.1.1)
 Các chỉ số:
     X         : throughput (req/s) — `completed / steady_window`
     E[r]      : thời gian đáp ứng trung bình của request **thành công** (ms)
-    P95/P99   : phân vị thời gian đáp ứng (⚠ quy ước K10: linear interpolation)
+    P95/P99   : phân vị thời gian đáp ứng (quy ước K10: linear interpolation)
     P_loss    : công thức (3) của spec: `(N_dropped + N_db-drop + N_timeout) / N_arrived`,
                 với N_arrived = số request có `t_arrive ∈ [t_warmup, t_end]` (C2).
                 Bản cũ (lọc theo `t_complete`) giữ ở `p_loss_by_completion` để đối chiếu.
     E[n]      : 2 cách đọc — Little (`X·E[r]`) và trung bình mẫu `n_in_system`
 
-⚠ `n_in_system` trong `OutcomeNotice` là **ảnh chụp tại thời điểm chốt kết cục**, không
+`n_in_system` trong `OutcomeNotice` là **ảnh chụp tại thời điểm chốt kết cục**, không
 phải tích phân theo thời gian. Vì vậy `e_n_sampled` chỉ là chỉ báo phụ; giá trị dùng để
 verify Little's Law là `e_n_little`. Việc lấy trung bình theo thời gian thật thuộc về
 `AdmissionControlLP`/`StationCore.snapshot()` (đã có `mean_in_system`).
 
-Module này **không** tính CI/Student-t — đó là việc của dev thống kê (project.md §7 D5).
+Module này **không** tính CI/Student-t — đó là việc của dev thống kê (D5).
 """
 
 from __future__ import annotations

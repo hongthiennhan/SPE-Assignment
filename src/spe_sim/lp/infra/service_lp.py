@@ -3,7 +3,7 @@
 Bọc `StationCore` (thuần trạng thái, không random) và thêm phần mà core cố ý
 không làm:
 
-1. **sample thời gian phục vụ** từ `random.Random` riêng của LP (DEV.md §3),
+1. **sample thời gian phục vụ** từ `random.Random` riêng của LP,
 2. **hàng đợi FIFO theo danh tính request** — `StationCore` chỉ giữ *thời điểm đến*,
    nên LP giữ thêm `deque[SubReq]` song song để biết ai được kéo lên,
 3. **timer `JobDone`** để tới hạn thì nhả kênh và kéo job kế tiếp.

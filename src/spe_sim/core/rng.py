@@ -1,10 +1,10 @@
-"""Quản lý random seed — tái lập 100% (DEV.md §3).
+"""Quản lý random seed — tái lập 100%.
 
 Nguyên tắc: KHÔNG dùng module `random` toàn cục. Mỗi LP/stream nhận một
 `random.Random` riêng, dẫn xuất tất định từ `(seed, đường_dẫn_stream)`.
 
-⚠ Khoảng trống K14 (project.md §12): `DEV.md` nêu nguyên tắc nhưng không nêu thuật
-toán tách stream. Module này chọn BLAKE2b-128 của chuỗi `"seed|tag1|tag2|..."`.
+Khoảng trống K14: chưa chốt thuật toán tách stream. Module này chọn BLAKE2b-128
+của chuỗi `"seed|tag1|tag2|..."`.
 Cách làm phải được nhóm xác nhận vì nó ảnh hưởng trực tiếp tới tính tái lập của
 dev thống kê (cùng seed ⇒ cùng dãy số ở mọi máy, mọi thứ tự gọi).
 """
@@ -67,7 +67,7 @@ def sample_bernoulli(rng: random.Random, p: float) -> bool:
 
 
 def sample_percentile(values: list[float], q: float, *, method: str = "linear") -> float:
-    """Phân vị `q` (0..1) — ⚠ quy ước K10 chưa được spec chốt.
+    """Phân vị `q` (0..1) — quy ước K10 chưa được spec chốt.
 
     Mặc định **linear interpolation** (giống `numpy.percentile`). Truyền
     `method="nearest_rank"` để dùng quy ước nearest-rank (phân vị luôn là một mẫu thật).

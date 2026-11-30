@@ -1,6 +1,6 @@
 """`RuntimeDispatcherLP` — trái tim của mô phỏng: buffer `K`, SLA, fan-out 3 nhánh, join.
 
-Vòng đời request (spec Hình 3, project.md §5):
+Vòng đời request (spec Hình 3):
 
     ADMITTED → [chờ slot] → CPU ingress → fan-out 3 nhánh → chờ I/O
              → CPU callback (join) → COMPLETED / TIMEOUT / DB_DROP
@@ -139,7 +139,7 @@ class RuntimeDispatcherLP:
             if not 0.0 <= value <= 1.0:
                 raise ValueError(f"{label} phải trong [0, 1], nhận {value}")
             if value > 0.0 and rng is None:
-                raise ValueError(f"{label} > 0 cần `rng` để tái lập (DEV.md §3)")
+                raise ValueError(f"{label} > 0 cần `rng` để tái lập")
         # cpu_rng: None ⇒ CPU tất định; có ⇒ CPU ~ Exp (A4). Tách khỏi `rng` để thêm/bớt
         # pinning, offload không làm xê dịch dãy số CPU (và ngược lại).
         self._cpu_rng = cpu_rng

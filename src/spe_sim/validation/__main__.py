@@ -90,7 +90,7 @@ def main(argv: list[str] | None = None) -> int:
         for c in bad_checks:
             print(f"  LỆCH CHÉO: {c.case.key} {c.metric}")
         return 1
-    print("[kết quả] TẤT CẢ ĐẠT ✅")
+    print("[kết quả] TẤT CẢ ĐẠT")
     return 0
 
 

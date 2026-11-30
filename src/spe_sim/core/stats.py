@@ -1,6 +1,6 @@
 """Thống kê dùng chung: khoảng tin cậy 95% Student-t trên R replication (spec §1.5.2).
 
-Gộp từ harness hàng đợi đơn (`validation_single_queues.py`) để cả phần kiểm chứng 6 hàng
+Gộp từ harness hàng đợi đơn để cả phần kiểm chứng 6 hàng
 đợi đơn lẫn kết quả mạng Fork-Join dùng cùng một cách tính CI.
 
     mean, half = ci95([x_1, ..., x_R])          # CI = mean ± half

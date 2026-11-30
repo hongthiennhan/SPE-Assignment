@@ -1,4 +1,4 @@
-"""Bản ghi kết quả từng request và xuất CSV — hợp đồng dữ liệu D3 (project.md §7).
+"""Bản ghi kết quả từng request và xuất CSV — hợp đồng dữ liệu D3.
 
 Schema cố định (dev thống kê + dev vẽ biểu đồ đọc trực tiếp):
 

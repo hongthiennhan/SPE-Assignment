@@ -6,9 +6,8 @@ Nguồn số liệu (không tự đặt thêm):
     - spec §3.1   : phân loại Constants / Parameters / Variables, cơ chế 2 pha CPU
     - spec §3.2   : Study factors (λ, p_pin, p_uv, n_db)
     - spec §3.3   : giá trị đối chiếu giải tích
-    - docs/team/Thống nhất DEV.md : tên định danh runtime_model / join_mode / EVENT_TYPES
 
-QUY ƯỚC ĐƠN VỊ (spec §2.2, DEV.md §1):
+QUY ƯỚC ĐƠN VỊ (spec §2.2):
     Mọi đại lượng thời gian nội bộ tính bằng **giây (s)**, tốc độ bằng **req/s**.
     Chỉ nhân 1000 sang ms ở biên xuất CSV / vẽ biểu đồ.
 """
@@ -81,7 +80,7 @@ UV_POOL_SERVICE_S: float = 12.0 * MS
 PINNING_HOLD_S: float = 38.84 * MS  # E[max 3 nhánh] — spec §3.2/§3.3
 
 # --------------------------------------------------------------------------------------
-# Tên định danh cố định — DEV.md §4
+# Tên định danh cố định
 # --------------------------------------------------------------------------------------
 RuntimeModelName = Literal[
     "blocking_baseline",

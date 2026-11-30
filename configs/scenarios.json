@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Kịch bản mô phỏng SPE - HK261 - nhóm XX-004679A",
-    "source": "Spe-Ass-Spec-XX-004679A.pdf §1.2, §3.2; docs/team/Thống nhất DEV.md",
+    "source": "spec §1.2, §3.2",
     "units": {
       "time": "second (SI)",
       "rate": "req/s",

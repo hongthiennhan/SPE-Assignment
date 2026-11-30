@@ -11,7 +11,9 @@ M/M/16, DB pool M/M/n/n). Kèm kiểm chứng 6 hàng đợi đơn so với nghi
 
 - **Python ≥ 3.11** (khuyến nghị `py -3.12`). Framework dùng `asyncio.Runner` (spec §1.1.2),
   code dùng `dataclass(slots=True)`; Python 3.8 mặc định trên một số máy **không chạy được**.
-- Không cần thư viện ngoài. Có `scipy` thì phân vị Student-t lấy từ `scipy`, không thì tra bảng.
+- Mô phỏng và kiểm chứng không cần thư viện ngoài. Riêng `spe_sim.runner.plot_evaluation` (vẽ biểu đồ)
+  cần `matplotlib`: `py -3.12 -m pip install matplotlib`.
+- Có `scipy` thì phân vị Student-t lấy từ `scipy`, không thì tra bảng.
 
 Trên Windows, đặt biến môi trường trước khi chạy:
 
@@ -68,7 +70,7 @@ src/spe_sim/
                reference_server (bản tham chiếu độc lập), params, harness, __main__ (CLI)
 configs/scenarios.json   lưới chính 72 kịch bản + 192 kịch bản độ nhạy
 vendor/bkitevsim/        framework, đã vá FIX-1…FIX-5
-docs/                    validation_results.md (sinh tự động), ghi_chu_hop_nhat.md (ghi chú cho báo cáo)
+docs/                    validation_results.md (sinh tự động)
 ```
 
 ## Quy ước

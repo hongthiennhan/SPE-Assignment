@@ -1,6 +1,6 @@
 """Bản cài đặt **tham chiếu độc lập** của 6 hàng đợi đơn — dùng để đối chứng chéo (A2).
 
-Chuyển gần nguyên từ `XX-004679A-sim/bkitevsim/models/single_queues.py` (repo hàng đợi đơn):
+Chuyển gần nguyên từ repo hàng đợi đơn:
 `ArrivalEvent` (coroutine sinh Poisson bằng `advance_time()`), `Server` (LP thuần sự kiện:
 `arrival()/schedule()/beginService()/endService()`), `ProcessingEvent`, `QueueStats`.
 

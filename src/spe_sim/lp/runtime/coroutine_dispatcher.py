@@ -1,6 +1,6 @@
 """`CoroutineDispatcherLP` — Dispatcher chạy bằng **asyncio** đúng như spec §1.1.2.
 
-Vì sao có file này (finding F1, `report.md` §11.3): spec mô tả mô phỏng dùng
+Vì sao có file này (finding F1): spec mô tả mô phỏng dùng
 `asyncio.Future` + `await`, fan-out/join bằng `asyncio.gather` (All-Join 3/3),
 `asyncio.as_completed` (Quorum 2/3) và hẹn giờ huỷ tác vụ. `RuntimeDispatcherLP` là bản
 state-machine đồng bộ (đúng kết quả nhưng khác cơ chế chữ). Bản này hiện thực đúng cơ chế:
@@ -15,7 +15,7 @@ state-machine đồng bộ (đúng kết quả nhưng khác cơ chế chữ). B�
 
 SLA được hiện thực bằng **cuộc đua** giữa coroutine xử lý và một `Future` do
 `TIMEOUT_ALARM` đánh thức: `asyncio.wait({work, timeout}, FIRST_COMPLETED)` — không có
-`asyncio.wait_for(timeout=wall_clock)` nào (DEV.md §2).
+`asyncio.wait_for(timeout=wall_clock)` nào.
 
 LP không import `bkitevsim`: kernel tiêm `emit()` và `loop` qua `bind()`; mọi giao tiếp
 vẫn qua `Emission`.

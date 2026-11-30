@@ -5,7 +5,7 @@ holds-slot), phần khác nhau giữa 4 model **đã** nằm trong `PROFILES`; l
 
 1. khai báo model nào dùng `p_pin` (Loom) và `p_uv` (Node/Bun) — tránh truyền nhầm tham số,
 2. dựng dispatcher đã cấu hình sẵn, kèm `rng` tất định cho pinning/offload,
-3. là **một chỗ duy nhất** để tra cứu model theo tên chuỗi (`DEV.md` §4).
+3. là **một chỗ duy nhất** để tra cứu model theo tên chuỗi.
 
 Nhờ vậy T14–T17 không phải viết lại logic điều phối, chỉ khác nhau ở tham số và ngữ nghĩa
 đã ghi trong `RuntimeProfile`.
@@ -74,7 +74,7 @@ class RuntimeModel:
         if (self.p_pin > 0.0 or self.p_uv > 0.0) and rng is None:
             raise ValueError(
                 f"{self.model_name}: cần `rng` khi p_pin/p_uv > 0 để chạy lại cùng seed "
-                "cho kết quả trùng (DEV.md §3)"
+                "cho kết quả trùng"
             )
         return RuntimeDispatcherLP(
             self.profile,
@@ -98,7 +98,7 @@ class RuntimeModel:
         if (self.p_pin > 0.0 or self.p_uv > 0.0) and rng is None:
             raise ValueError(
                 f"{self.model_name}: cần `rng` khi p_pin/p_uv > 0 để chạy lại cùng seed "
-                "cho kết quả trùng (DEV.md §3)"
+                "cho kết quả trùng"
             )
         return CoroutineDispatcherLP(
             self.profile,
@@ -136,7 +136,7 @@ def model_names() -> tuple[str, ...]:
 def build_model(
     name: str, *, p_pin: float = 0.0, p_uv: float = 0.0, cpu_scale: float = 1.0
 ) -> RuntimeModel:
-    """Tra model theo tên chuỗi cố định của `DEV.md` §4."""
+    """Tra model theo tên chuỗi cố định."""
     try:
         cls = MODEL_REGISTRY[name]
     except KeyError as exc:
